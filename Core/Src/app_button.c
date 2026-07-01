@@ -23,11 +23,13 @@ void Button_App_EXTI_Callback(uint16_t GPIO_Pin)
 
 uint8_t Button_App_GetPressed(void)
 {
-    if (button_pressed)
-    {
-        button_pressed = 0;
-        return 1;
-    }
-    return 0;
+    uint8_t pressed;
+
+    __disable_irq();
+    pressed = button_pressed;
+    button_pressed = 0;
+    __enable_irq();
+
+    return pressed;
 }
 
